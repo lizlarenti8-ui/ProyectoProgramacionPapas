@@ -1,0 +1,76 @@
+/* Paleta de colores base: Terrosos y Orgánicos */
+:root {
+  --color-fondo: #fcfaf7; /* Crema muy suave */
+  --color-primario: #8d775f; /* Marrón suave */
+  --color-secundario: #dcd0c0; /* Beige */
+  --color-texto: #4a3f35; /* Marrón oscuro para lectura */
+  --borde-suave: 15px;
+}
+
+body {
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Estilos para el Carrusel */
+#carouselExampleAutoplaying {
+  border-radius: var(--borde-suave);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  margin: 20px auto;
+  max-width: 95%;
+}
+
+/* Estilos para el Contenedor de Cartas */
+.contenedor-cartas {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+/* Estilo de las Tarjetas (Cards) */
+.card {
+  border: none;
+  border-radius: var(--borde-suave);
+  background-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden; /* Asegura que la imagen respete el borde redondeado */
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 25px rgba(141, 119, 95, 0.15);
+}
+
+.card-img-top {
+  border-bottom: 2px solid var(--color-fondo);
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+.card-body {
+  padding: 1.5rem;
+  background-color: #fff;
+}
+
+.card-text {
+  color: var(--color-texto);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Ajustes para los controles del carrusel */
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  background-color: rgba(141, 119, 95, 0.5); /* Color terroso con transparencia */
+  border-radius: 50%;
+  padding: 15px;
+}

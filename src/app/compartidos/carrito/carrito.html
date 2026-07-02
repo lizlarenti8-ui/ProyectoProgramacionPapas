@@ -1,0 +1,50 @@
+<main class="body">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">img</th>
+                <th scope="col">nombre</th>
+                <th scope="col">descripcion</th>
+                <th scope="col">cantidad</th>
+                <th scope="col">precio</th>
+                <th scope="col">borrar</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (p of carritoProduct; track p.id) {
+                @if (p.disponibilidad){
+            <tr>
+                <th scope="row">
+                    <img src="{{p.imagen}}" alt="" width="100px">
+                </th>
+                <td>{{p.nombre}}</td>
+                <td>{{p.descripcion}}</td>
+                <td>
+                    <button class="botoncito" (click)="disminuir(p.id)">-</button>
+                    1
+                    <button class="botoncito" (click)="aumentar(p.id)">+</button>
+                </td>
+                <td>
+                    <p>{{p.precio}}</p>
+                </td>
+                <td>
+                    <button class="botoncito" (click)="eliminar(p.id)">borrar</button>
+                </td>
+            </tr>
+           }
+        }
+        </tbody>
+        <tr>
+            <div class="delado">
+                <td>
+                    <button class="botoncito" >borrar todo</button>
+                </td>
+                <td>
+                    <button class="botoncito">comprar</button>
+                </td>
+            </div>
+            
+        </tr>
+        
+    </table>
+</main>

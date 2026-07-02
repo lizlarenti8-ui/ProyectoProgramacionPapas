@@ -1,0 +1,65 @@
+/* Personalización del Navbar */
+.navbar {
+  background-color: #ffffff !important; /* Fondo blanco limpio */
+  padding: 15px 25px;
+  border-radius: 0 0 20px 20px; /* Redondeado solo en las esquinas inferiores */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Sombra suave para dar profundidad */
+  margin-bottom: 30px;
+}
+
+/* Estilo del Nombre de la Marca (PaYpess) */
+.navbar-brand {
+  font-weight: 700;
+  color: #8d775f !important; /* Marrón de tu gama */
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+}
+
+/* Estilo de los Enlaces de Navegación */
+.nav-link {
+  color: #4a3f35 !important; /* Marrón oscuro para legibilidad */
+  font-weight: 500;
+  margin: 0 10px;
+  padding: 8px 15px !important;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse (Hover) */
+.nav-link:hover {
+  background-color: #fcfaf7; /* Fondo crema suave */
+  color: #8d775f !important;
+  transform: translateY(-2px);
+}
+
+/* Estilo para el enlace activo */
+.nav-link.active {
+  background-color: #dcd0c0; /* Beige para resaltar donde estás */
+  color: #4a3f35 !important;
+}
+
+/* Estilo especial para el Carrito 🧺 */
+.nav-link[routerLink="/carrito"] {
+  font-size: 1.2rem;
+  background-color: #fdf2e9; /* Un tono ligeramente distinto para que destaque */
+}
+
+/* Ajustes para el botón de menú móvil (Toggler) */
+.navbar-toggler {
+  border: none;
+  background-color: #fcfaf7;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+  outline: 2px solid #dcd0c0;
+}
+
+/* Separación visual entre las secciones del menú */
+@media (min-width: 992px) {
+  .navbar-nav:last-child {
+    margin-left: auto; /* Empuja Inicio de Sesión y Registro a la derecha */
+    border-left: 2px solid #fcfaf7;
+    padding-left: 20px;
+  }
+}

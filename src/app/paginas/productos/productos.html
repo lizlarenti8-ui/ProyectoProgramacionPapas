@@ -1,0 +1,23 @@
+<main class="body">
+  @for (p of Productos; track p.id){
+  @if (p.disponibilidad){
+  <div class="cartita  mb-3 mb-sm-0">
+    <div class="card" style="width: 18rem;">
+      <img src="{{p.imagen}}" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">{{p.nombre}}</h5>
+        <p class="card-text">{{p.descripcion}}</p>
+        <p class="card-text">{{p.precio}}</p>
+
+        <!-- <button (click)="agregarFavorito(p)" class="btn">
+          Agregar a favoritos
+        </button> -->
+
+        <button href="..." class="btn btn-primary">Guardar</button>
+        <button href="..." class="btn btn-primary">Favorito</button>
+      </div>
+    </div>
+  </div>
+  }
+  }
+</main>

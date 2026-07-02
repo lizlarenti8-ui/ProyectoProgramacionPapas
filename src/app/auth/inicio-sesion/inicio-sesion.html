@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaYpess - Iniciar Sesión / Registro</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .auth-container {
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-container::before {
+            content: '🥔';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 4rem;
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-header h2 {
+            font-size: 2.2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .toggle-auth {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 25px;
+            padding: 4px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #8B4513, #D2691E);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139,69,19,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #D2691E;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(210,105,30,0.1);
+            transform: translateY(-1px);
+        }
+
+        .forgot-password {
+            display: block;
+            text-align: right;
+            color: #8B4513;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: #D2691E;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(139,69,19,0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(139,69,19,0.4);
+        }
+
+        .auth-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #mensaje {
+            margin-top: 1rem;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .switch-link {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .switch-link a {
+            color: #8B4513;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .switch-link a:hover {
+            color: #D2691E;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        @media (max-width: 480px) {
+            .auth-container { margin: 1rem; padding: 2rem 1.5rem; }
+            .auth-header h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h2>PaYpess</h2>
+            <p>Accede a tus diarios personales</p>
+        </div>
+
+        <!-- Toggle Login/Register -->
+        <div class="toggle-auth">
+            <button type="button" class="toggle-btn active" onclick="mostrarLogin()">Iniciar Sesión</button>
+            <button type="button" class="toggle-btn" onclick="mostrarRegistro()">Registrarse</button>
+        </div>
+
+        <!-- Formulario LOGIN -->
+        <form id="formLogin" onsubmit="return validarLogin()">
+            <div class="form-group">
+                <label for="loginEmail"> Email o Teléfono</label>
+                <input type="text" id="loginEmail" required>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword"> Contraseña</label>
+                <input type="password" id="loginPassword" required>
+            </div>
+
+            <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+
+            <button type="submit" class="auth-btn">Iniciar Sesión</button>
+
+            <div id="mensajeLogin"></div>
+        </form>
+
+        <!-- Formulario REGISTRO -->
+        <form id="formRegistro" class="hide" onsubmit="return registrarUsuario()">
+            <div class="form-group">
+                <label for="regNombre"> Nombre Completo </label>
+                <input type="text" id="regNombre" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regEmail"> Email </label>
+                <input type="email" id="regEmail" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regPassword"> Contraseña </label>
+                <input type="password" id="regPassword" minlength="6" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regConfirmPassword"> Confirmar Contraseña </label>
+                <input type="password" id="regConfirmPassword" required>
+            </div>
+
+            <button type="submit" class="auth-btn">Crear Cuenta</button>
+
+            <div id="mensajeRegistro"></div>
+        </form>
+
+        <!-- Enlace para cambiar de formulario -->
+        <div class="switch-link">
+            <p id="switchText">
+                ¿No tienes cuenta? <a href="#" onclick="mostrarRegistro(); return false;">Regístrate aquí</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Cargar usuarios desde localStorage
+        let usuarios = JSON.parse(localStorage.getItem('usuariosPaYpess')) || [];
+
+        function mostrarLogin() {
+            document.getElementById('formLogin').classList.remove('hide');
+            document.getElementById('formRegistro').classList.add('hide');
+            document.querySelector('.toggle-btn:nth-child(1)').classList.add('active');
+            document.querySelector('.toggle-btn:nth-child(2)').classList.remove('active');
+            document.getElementById('switchText').innerHTML = '¿No tienes cuenta? <a href="#" onclick="mostrarRegistro(); return false;">Regístrate aquí</a>';
+        }
+
+        function mostrarRegistro() {
+            document.getElementById('formLogin').classList.add('hide');
+            document.getElementById('formRegistro').classList.remove('hide');
+            document.querySelector('.toggle-btn:nth-child(1)').classList.remove('active');
+            document.querySelector('.toggle-btn:nth-child(2)').classList.add('active');
+            document.getElementById('switchText').innerHTML = '¿Ya tienes cuenta? <a href="#" onclick="mostrarLogin(); return false;">Inicia sesión aquí</a>';
+        }
+
+        function validarLogin() {
+            let email = document.getElementById("loginEmail").value;
+            let password = document.getElementById("loginPassword").value;
+            let mensaje = document.getElementById("mensajeLogin");
+
+            let usuario = usuarios.find(u => u.email === email && u.password === password);
+
+            mensaje.style.display = "block";
+
+            if (usuario) {
+                mensaje.textContent = `¡Bienvenido ${usuario.nombre}! 🎉`;
+                mensaje.className = "success";
+                document.querySelector('#formLogin .auth-btn').textContent = '¡Acceso Exitoso!';
+                document.querySelector('#formLogin .auth-btn').disabled = true;
+                
+                // Simular redirección
+                setTimeout(() => {
+                    alert(`Redirigiendo a tu panel de diarios...\nUsuario: ${usuario.nombre}`);
+                }, 1500);
+            } else {
+                mensaje.textContent = "Email o contraseña incorrectos 😔";
+                mensaje.className = "error";
+            }
+
+            return false;
+        }
+
+        function registrarUsuario() {
+            let nombre = document.getElementById("regNombre").value;
+            let email = document.getElementById("regEmail").value;
+            let password = document.getElementById("regPassword").value;
+            let confirmPassword = document.getElementById("regConfirmPassword").value;
+            let mensaje = document.getElementById("mensajeRegistro");
+
+            mensaje.style.display = "block";
+
+            // Validaciones
+            if (usuarios.find(u => u.email === email)) {
+                mensaje.textContent = "Este email ya está registrado 🔒";
+                mensaje.className = "error";
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                mensaje.textContent = "Las contraseñas no coinciden ❌";
+                mensaje.className = "error";
+                return false;
+            }
+
+            if (password.length < 6) {
+                mensaje.textContent = "La contraseña debe tener al menos 6 caracteres 📏";
+                mensaje.className = "error";
+                return false;
+            }
+
+            // Crear nuevo usuario
+            let nuevoUsuario = {
+                nombre: nombre,
+                email: email,
+                password: password,
+                fechaRegistro: new Date().toLocaleDateString()
+            };
+
+            usuarios.push(nuevoUsuario);
+            localStorage.setItem('usuariosPaYpess', JSON.stringify(usuarios));
+
+            mensaje.textContent = `¡Cuenta creada exitosamente ${nombre}! 🎉`;
+            mensaje.className = "success";
+            document.querySelector('#formRegistro .auth-btn').textContent = '¡Usuario Creado!';
+            document.querySelector('#formRegistro .auth-btn').disabled = true;
+
+            setTimeout(() => {
+                alert(`¡Bienvenido ${nombre}! Ahora puedes iniciar sesión.`);
+                mostrarLogin();
+                document.getElementById("formLogin").reset();
+            }, 2000);
+
+            return false;
+        }
+    </script>
+
+</body>
+</html>

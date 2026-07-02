@@ -1,0 +1,111 @@
+/* Importar una tipografía limpia */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap');
+
+body {
+    background-color: #f4f1ee;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    display: flex;
+    flex-direction: column; /* Alinea los elementos uno debajo del otro */
+    justify-content: center; 
+    align-items: center;    
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Estilo de la tarjeta del formulario */
+#contact-form {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(84, 70, 53, 0.08);
+    max-width: 450px;
+    width: 100%;
+    border: 1px solid #e3ddd7;
+    box-sizing: border-box;
+    
+    /* Agrega estas dos líneas */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Centrado de los textos internos si fuera necesario */
+.form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column; /* Alinea etiqueta arriba e input abajo */
+}
+
+/* Etiquetas (Labels) */
+.form-label {
+    color: #5d4a3e;
+    font-weight: 600;
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: left; /* Mantiene coherencia visual */
+}
+
+/* Campos de entrada (Inputs y Textarea) */
+.form-control {
+    width: 100%; /* Ocupa todo el ancho disponible del form */
+    background-color: #faf9f8;
+    border: 1.5px solid #dcd4cc;
+    border-radius: 10px;
+    padding: 12px 15px;
+    color: #433422;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    font-family: inherit;
+    box-sizing: border-box; /* Fundamental para que no se desborde */
+}
+
+.form-control:focus {
+    background-color: #ffffff;
+    border-color: #a68b7c;
+    box-shadow: 0 0 0 4px rgba(166, 139, 124, 0.15);
+    outline: none;
+}
+
+/* Botón de envío - Centrado internamente */
+.btn-primary {
+    background-color: #8c6a5d;
+    border: none;
+    color: #ffffff;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+    width: 100%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center; /* Centra el texto y el icono */
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #705449;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(140, 106, 93, 0.3);
+}
+
+.btn-primary:disabled {
+    background-color: #c9c1ba;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.form-control-area {
+    resize: none;
+}
+
+.icon-spin {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
